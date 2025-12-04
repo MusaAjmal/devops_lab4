@@ -1,16 +1,21 @@
-name: CI Test
+name: CI Pipeline
 
-on: [push]
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
 
 jobs:
-  test:
+  build-and-test:
     runs-on: ubuntu-latest
-    
-    steps:
-      - uses: actions/checkout@v3
 
-      - name: Install Node.js
-        uses: actions/setup-node@v3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 18
 
@@ -19,3 +24,7 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      # OPTIONAL: Build Docker image
+      - name: Build Docker image (optional)
+        run: docker build -t my-app:ci .
